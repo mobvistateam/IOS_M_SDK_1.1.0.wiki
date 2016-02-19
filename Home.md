@@ -1,7 +1,7 @@
 Welcome to the IOS_M_SDK_1.0.0 wiki!
 ###Mobvista SDk M
 
-###V1.0.0
+###V1.1.0
 
 The "M" version of MobvistaSDK.
     
@@ -85,8 +85,11 @@ adManager.delegate = self;
 * 7.如果MVWallAdManager在程序中作为临时变量创建，当墙的入口加载到view中之后，当前MVWallAdManager占用的内存将随着view的销毁而销毁。如果MVWallAdManager是作为全局变量创建，墙的入口加载到view中之后，MVWallAdManager的retain count加1，则view销毁后，MVWallAdManager的retain count减1。
 
 * **Sample：**
-```//初始化MVNativeAdManager
+```//初始化MVNativeAdManager (用modal的方式展示)
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
+
+```//初始化MVNativeAdManager (用push的方式展示)
+MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall withNavigationController:self];
 
 //预加载广告
 [[MVSDK sharedInstance] preloadAppWallAdsWithUnitId:unitid_wall];
@@ -109,4 +112,3 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall
 * @property (nonatomic, copy  ) NSString       *adCall;//广告点击按钮的描述文字
 * @property (nonatomic, assign) MVAdSourceType type;//广告来源
 * @property (nonatomic, assign) double      timestamp;//时间戳
-
