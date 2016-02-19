@@ -58,12 +58,19 @@ The "M" version of MobvistaSDK.
 * 7.如果引入了FBAudienceNetwork.framework，SDK将会根据开发者后台配置决定是否请求Facebook广告，如果请求，SDK将会把数据转化成统一的数据结构MVCampaign返回。如果没有引入FBAudienceNetwork.framework，无论后台配置如何，都不会请求Facebook广告。
     
 * **Sample：**
-```//初始化MVNativeAdManager
+```//初始化MVNativeAdManager方法1 基础用法
 MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:num presentingViewController:self];
 adManager.delegate = self;
 
-//预加载广告
+//初始化MVNativeAdManager方法2 可设置需要哪种类型的广告
+MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id adTemplateType:MVAD_TEMPLATE_BIG_IMAGE forNumAdsRequested:num presentingViewController:self];
+adManager.delegate = self;
+
+//预加载广告方法1 基础用法
 [[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id forNumAdsRequested:num];
+
+//预加载广告方法1 可设置需要哪种类型的广告
+[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id adTemplateType:MVAD_TEMPLATE_BIG_IMAGE forNumAdsRequested:num];
 
 //加载广告
 [adManager loadAds];
@@ -85,7 +92,8 @@ adManager.delegate = self;
 * 7.如果MVWallAdManager在程序中作为临时变量创建，当墙的入口加载到view中之后，当前MVWallAdManager占用的内存将随着view的销毁而销毁。如果MVWallAdManager是作为全局变量创建，墙的入口加载到view中之后，MVWallAdManager的retain count加1，则view销毁后，MVWallAdManager的retain count减1。
 
 * **Sample：**
-```//初始化MVNativeAdManager (用modal的方式展示)
+```
+//初始化MVNativeAdManager (用modal的方式展示)
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
 
 //初始化MVNativeAdManager (用push的方式展示)
@@ -112,3 +120,4 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall
 * @property (nonatomic, copy  ) NSString       *adCall;//广告点击按钮的描述文字
 * @property (nonatomic, assign) MVAdSourceType type;//广告来源
 * @property (nonatomic, assign) double      timestamp;//时间戳
+* @property (nonatomic,assign) MVAdTemplateType dataTemplate;//广告的模板信息
