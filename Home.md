@@ -88,7 +88,7 @@ adManager.delegate = self;
 ```//初始化MVNativeAdManager (用modal的方式展示)
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
 
-```//初始化MVNativeAdManager (用push的方式展示)
+//初始化MVNativeAdManager (用push的方式展示)
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall withNavigationController:self];
 
 //预加载广告
