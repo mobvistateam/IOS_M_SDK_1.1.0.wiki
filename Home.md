@@ -58,7 +58,8 @@ The "M" version of MobvistaSDK.
 * 7.如果引入了FBAudienceNetwork.framework，SDK将会根据开发者后台配置决定是否请求Facebook广告，如果请求，SDK将会把数据转化成统一的数据结构MVCampaign返回。如果没有引入FBAudienceNetwork.framework，无论后台配置如何，都不会请求Facebook广告。
     
 * **Sample：**
-```//初始化MVNativeAdManager方法1 基础用法
+```
+//初始化MVNativeAdManager方法1 基础用法
 MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:num presentingViewController:self];
 adManager.delegate = self;
 
